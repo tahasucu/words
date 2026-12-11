@@ -52,6 +52,36 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .lg{display:flex;gap:14px;margin-top:8px;font-size:13px;color:var(--mut)}
 .lg span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:0}
 .lvs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.lvs div{border:2px solid #e3e3e3;border-radius:12px;padding:6px 8px;display:grid;gap:3px}.lvs div.on{border-color:var(--acc)}.lvs b{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:850;font-size:15px}.lvs i{display:block;height:5px;border-radius:3px;background:var(--soft);overflow:hidden}.lvs u{display:block;height:100%;background:var(--ok)}.lvs small{font-size:11.5px;color:var(--mut)}.lvs div.dn b::after{content:" ✓";color:var(--ok)}
+
+/* tour */
+.tour{display:flex;align-items:center;gap:12px;width:100%;margin:2px 0 10px;padding:10px 14px;border:2px solid #e3e3e3;border-radius:14px;background:var(--bg);text-align:left}
+.tour .tf{font-size:28px;line-height:1}
+.tour b{display:block;font:850 17px/1.15 Archivo,Inter,sans-serif;font-stretch:112%}
+.tour small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.tour .tb{height:5px;border-radius:3px;background:var(--soft);overflow:hidden;margin-top:6px}.tour .tb i{display:block;height:100%;background:var(--acc)}
+.tour>span:nth-child(2){flex:1}
+.tour>i{font-style:normal;font-size:22px;color:var(--mut)}
+#tourv .mh2{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+#tourv h2{font:850 22px/1.1 Archivo,Inter,sans-serif;font-stretch:112%;margin:0}
+#tourv h2 small{display:block;font:600 13px/1.3 Inter,sans-serif;color:var(--mut);margin-top:3px}
+.wm{margin:14px -6px 6px}.wm svg{display:block;width:100%;height:auto}
+.wm .ld{fill:#e4e4e4}.wm .rt{stroke:var(--acc);stroke-width:.55;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wm .nx{stroke:var(--acc);stroke-width:.4;fill:none;stroke-dasharray:.8 .8;opacity:.7}
+.wm .vs{fill:var(--acc)}.wm .fu{fill:#fff;stroke:#bdbdbd;stroke-width:.3}.wm .nxs{fill:#fff;stroke:var(--acc);stroke-width:.45}
+.wm .cur{fill:var(--acc);stroke:#fff;stroke-width:.4}.wm .pl{fill:var(--acc);opacity:.25;transform-box:fill-box;transform-origin:center;animation:pl 1.8s ease-out infinite}
+@keyframes pl{from{transform:scale(.6);opacity:.45}to{transform:scale(2.4);opacity:0}}
+.tnx{margin:8px 2px 4px}.tnx .n{display:flex;justify-content:space-between;font-weight:600;font-size:14px;color:var(--mut)}.tnx .n b{color:var(--ink)}
+.tnx .tb{height:8px;border-radius:5px;background:var(--soft);overflow:hidden;margin-top:6px}.tnx .tb i{display:block;height:100%;background:var(--acc)}
+.tl{margin-top:16px}
+.tl h3{font:800 15px/1.2 Archivo,Inter,sans-serif;font-stretch:112%;margin:16px 0 6px;display:flex;justify-content:space-between}
+.tl h3 span{color:var(--ok)}
+.tl div{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px solid #eee;font-size:15px}
+.tl div span:first-child{font-size:18px;width:24px;text-align:center}
+.tl div em{margin-left:auto;font-style:normal;color:var(--mut);font-size:13px}
+.tl div.lk{color:#b0b0b0}.tl div.lk span:first-child{filter:grayscale(1);opacity:.45}
+.tl div.ok em{color:var(--ok)}.tl div.cu{font-weight:700}.tl div.cu em{color:var(--acc)}
+.arr{margin-top:14px;padding:10px 14px;border-radius:12px;background:var(--accbg);color:var(--acct);font-weight:700;font-size:16px}
+.arr small{display:block;font-weight:600;font-size:14px;margin-top:2px}
 .lg .l::before{background:var(--ok)}.lg .s::before{background:color-mix(in srgb,var(--acc) 40%,#fff)}
 
 /* quiz */
@@ -100,6 +130,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
     <div class="ring" id="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tr" cx="50" cy="50" r="44" fill="none" stroke-width="9"/><circle class="fg" id="rfg" cx="50" cy="50" r="44" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="276.46"/></svg><div class="c"><b class="big" id="rn">0</b><small id="rl">bugün</small></div></div>
     <button id="go">Başla</button>
   </div>
+  <button class="tour" id="tourb"><span class="tf" id="tf"></span><span><b id="tc"></b><small id="tn"></small><span class="tb"><i id="tp"></i></span></span><i>›</i></button>
   <div class="tot"><div class="n"><span><b class="big" id="tl">0</b> / <span id="tt">3000</span></span><span id="ts"></span></div><div class="bar"><i class="l" id="bl"></i><i class="s" id="bs"></i></div><div class="lg"><span class="l">öğrenildi</span><span class="s">görüldü</span></div><div class="lvs" id="lvs"></div></div>
 </section>
 
@@ -113,6 +144,13 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <section class="scr" id="done" hidden>
   <div class="dw"><div class="ck">✓</div><div class="sc big" id="ds"></div><div id="dk"></div><div class="wl" id="dl"></div></div>
   <div class="db"><button id="home2" aria-label="Ana ekran">⌂</button><button id="more">+10</button></div>
+</section>
+
+<section class="scr" id="tourv" hidden>
+  <div class="mh2"><h2 id="tvh"></h2><button class="x" id="tvx" aria-label="Kapat">×</button></div>
+  <div class="wm" id="wm"></div>
+  <div class="tnx" id="tvn"></div>
+  <div class="tl" id="tvl"></div>
 </section>
 
 <script>
@@ -3110,8 +3148,11 @@ criterion|n|ölçüt|B2
 enquiry|n|soruşturma, bilgi talebi|B2
 downwards|o|aşağıya doğru|B2`;
 const GROUPS=["begin start", "let allow", "have own", "get gain earn win receive", "achieve succeed", "notice realize", "close shut", "choose pick", "talk speak chat", "fix repair", "save rescue", "think suppose consider", "hope expect", "answer reply respond", "behave act treat", "raise lift increase rise", "finish complete", "include contain", "describe explain", "need require", "hurt damage", "manage lead", "prevent avoid", "hurry rush", "discuss argue", "information knowledge", "hour clock", "skill ability", "goal purpose", "feeling sense", "trip journey", "boss manager", "lady woman", "person human people", "weather air", "photo picture image", "test exam", "big large huge great", "little small tiny", "beautiful pretty nice fine", "wonderful great amazing perfect", "terrible bad", "certain sure", "likely possible", "usual normal", "common popular", "current recent", "tall long", "fast quick", "after later", "only just", "maybe probably", "really actually", "also too", "very too", "but however", "often usually", "everybody everyone", "somebody someone", "anybody anyone", "maths mathematics", "lab laboratory", "photo photograph", "phone telephone", "ad advertisement", "movie film", "pants trousers", "vacation holiday", "soccer football", "lorry truck", "pupil student", "tale story", "convince persuade", "intelligent clever smart", "huge enormous massive giant", "afraid scared frightened", "terrible awful horrible", "glad pleased happy delighted", "mum mother", "dad father", "till until", "though although", "however nevertheless", "fast rapid quick", "start launch", "pick select choose", "look stare", "shout scream", "begin start", "crucial vital essential"];
+const MAP={"cols": 96, "rows": 36, "lon0": -170, "lat1": 78, "step": 3.75, "b64": "AEAU6P8AAGCADwQAANDsgX8AAAj5/xwA/v/xhj8AAAAAAAAA/v9/j4cD9/////9f/v8PAgOA+////38GGPwfHgAQ8////4cBAPh/PwAI/////4cAAPj/TwDg/////w8AAPD/HwDg3/P//wMAAPD/AwA4Hfv//wgAAPD/AQAY+PP/nwAAAOD/AQDwgP//nwYAAMD/AAD4+///PwAAAACHAAD8v/v/HwAAAAAGAAD+fx//PwAAAAAuAAD+fx/OBwAAAAA4AAD+/wbGIwAAAABAAAD+/wEGAgAAAACAHwD8/wcAAAAAAAAAfgCI/wMAEQAAAAAA/wAA/wEA3QAAAAAA/wEA/wAAKwQAAAAA/w8A/gAAABwAAAAA/w8A/gAAYAAAAAAA/gcA/gQAAAsAAAAA/AcAfwYAwA8AAAAA+AMAfgIA8B8CAAAA/AEAPgIA8D8AAAAA/AAAPAAA8D8AAAAAfAAAHAAAcD4AAAAAPAAAAAAAABgAAAAAHAAAAAAAAAAAAAAADAAAAAAAAAAEAAAADgAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAA"};
+const STOPS=[["İstanbul", "🇹🇷", 41.0, 29.0], ["Londra", "🇬🇧", 51.5, -0.1], ["Oxford", "🇬🇧", 51.8, -1.3], ["Cambridge", "🇬🇧", 52.2, 0.1], ["Liverpool", "🇬🇧", 53.4, -3.0], ["Manchester", "🇬🇧", 53.5, -2.2], ["Edinburgh", "🇬🇧", 55.95, -3.2], ["Belfast", "🇬🇧", 54.6, -5.9], ["Dublin", "🇮🇪", 53.35, -6.3], ["Cardiff", "🇬🇧", 51.5, -3.2], ["New York", "🇺🇸", 40.7, -74.0], ["Boston", "🇺🇸", 42.4, -71.1], ["Washington", "🇺🇸", 38.9, -77.0], ["Chicago", "🇺🇸", 41.9, -87.6], ["New Orleans", "🇺🇸", 30.0, -90.1], ["Los Angeles", "🇺🇸", 34.1, -118.2], ["San Francisco", "🇺🇸", 37.8, -122.4], ["Toronto", "🇨🇦", 43.7, -79.4], ["Vancouver", "🇨🇦", 49.3, -123.1], ["Honolulu", "🇺🇸", 21.3, -157.9], ["Sidney", "🇦🇺", -33.9, 151.2], ["Melbourne", "🇦🇺", -37.8, 145.0], ["Auckland", "🇳🇿", -36.85, 174.8], ["Singapur", "🇸🇬", 1.35, 103.8], ["Hong Kong", "🇭🇰", 22.3, 114.2], ["Mumbai", "🇮🇳", 19.1, 72.9], ["Dubai", "🇦🇪", 25.2, 55.3], ["Nairobi", "🇰🇪", -1.3, 36.8], ["Cape Town", "🇿🇦", -33.9, 18.4], ["Kahire", "🇪🇬", 30.0, 31.2], ["İstanbul", "🇹🇷", 41.0, 29.0]];
+const REGIONS=[[1, 9, "Britanya Adaları"], [10, 17, "Kuzey Amerika"], [18, 24, "Pasifik ve Asya"], [25, 30, "Afrika ve eve dönüş"]];
 
-const APPV="4";
+const APPV="5";
 const W=[],IDX={},TYP={v:"verb",n:"noun",a:"adjective",o:""},LVS=["A1","A2","B1","B2"];
 RAW.split("\n").forEach((l,i)=>{const [k,t,m,lv]=l.split("|");W.push({k,w:k.replace(/\s*\(.*?\)/g,""),t,m,lv,i});IDX[k]=W.length-1;});
 const GRP={};GROUPS.forEach((g,k)=>g.split(" ").forEach(w=>(GRP[w]=GRP[w]||[]).push(k)));
@@ -3161,9 +3202,9 @@ function drawHome(){
   $("tl").textContent=st.l;$("ts").textContent=st.s>st.l?st.s+" görüldü":"";
   $("tt").textContent=W.length;$("bl").style.width=(st.l/W.length*100)+"%";$("bs").style.width=((st.s-st.l)/W.length*100)+"%";
   const un=W.find(x=>!M[x.k]),cl=un?un.lv:"B2";$("lvs").innerHTML=LVS.map(L=>`<div class="${L===cl?"on":""}${st.pl[L][0]>=st.pl[L][1]?" dn":""}"><b>${L}</b><i><u style="width:${(st.pl[L][0]/st.pl[L][1]*100).toFixed(1)}%"></u></i><small>${st.pl[L][0]}/${st.pl[L][1]}</small></div>`).join("");
-  drawStreak();
+  drawStreak();drawTour();
 }
-function show(id){for(const s of ["home","quiz","done"])$(s).hidden=s!==id;window.scrollTo(0,0);}
+function show(id){for(const s of ["home","quiz","done","tourv"])$(s).hidden=s!==id;window.scrollTo(0,0);}
 
 let cur=null,locked=false;
 function ask(){
@@ -3202,6 +3243,7 @@ function finish(){
   $("dk").innerHTML=streakNow()?'<span class="stk">🔥 '+streakNow()+'</span>':"";
   $("dl").innerHTML=Q.bad.map(w=>{const x=W[IDX[w]];return `<div><b>${esc(x.w)}</b><span>${esc(x.m)}</span></div>`;}).join("");
   $("dl").style.display=Q.bad.length?"":"none";
+  $("dk").innerHTML+=arrival();
 }
 function start(){loadQ();if(Q.i>=Q.q.length){const nw=newWords(10);if(!nw.length)return;Q.q=Q.q.concat(nw.map(w=>[w,0]));S.set("kw:q",Q);}show("quiz");ask();}
 
@@ -3211,6 +3253,34 @@ function streakNow(){const s=S.get("kw:streak")||{};return streakMiss(s)<=0?(s.n
 function markPlay(){const s=S.get("kw:streak")||{},t=today();if(s.last===t)return;S.set("kw:streak",{last:t,n:streakMiss(s)===0?(s.n||0)+1:1});}
 function drawStreak(){const n=streakNow(),e=$("stk");e.hidden=!n;e.textContent="🔥 "+n;}
 
+
+// ---- tour ----
+const TOT=W.length;
+function tourCount(){const st=stats();let t=S.get("kw:tour")||0;if(st.l>t){t=st.l;S.set("kw:tour",t);}return t;}
+function stopOf(t){return t>=TOT?STOPS.length-1:Math.min(STOPS.length-2,Math.floor(t/100));}
+function nextAt(i){return i>=STOPS.length-2?TOT:(i+1)*100;}
+function regionOf(i){return REGIONS.find(r=>i>=r[0]&&i<=r[1]);}
+function drawTour(){const t=tourCount(),i=stopOf(t),s=STOPS[i];$("tf").textContent=s[1];$("tc").textContent=s[0];
+  if(i>=STOPS.length-1){$("tn").textContent="Tur tamamlandı ✓";$("tp").style.width="100%";return;}
+  const n=STOPS[i+1],a=i*100,b=nextAt(i);$("tn").textContent="Sıradaki: "+n[0]+" · "+(b-t)+" kelime";$("tp").style.width=((t-a)/(b-a)*100).toFixed(1)+"%";}
+function xy(s){let lon=s[3];if(lon<MAP.lon0)lon+=360;return [(lon-MAP.lon0)/MAP.step,(MAP.lat1-s[2])/MAP.step];}
+function seg(a,b,cls){let [x1,y1]=xy(a),[x2,y2]=xy(b);const C=MAP.cols;const L=(p,q,r,s)=>`<path class="${cls}" d="M${p.toFixed(2)} ${q.toFixed(2)}L${r.toFixed(2)} ${s.toFixed(2)}"/>`;
+  if(x2-x1>C/2)return L(x1,y1,x2-C,y2)+L(x1+C,y1,x2,y2);if(x1-x2>C/2)return L(x1,y1,x2+C,y2)+L(x1-C,y1,x2,y2);return L(x1,y1,x2,y2);}
+function mapSVG(i){const b=atob(MAP.b64);let d="";for(let r=0;r<MAP.rows;r++)for(let c=0;c<MAP.cols;c++){const k=r*MAP.cols+c;if(b.charCodeAt(k>>3)>>(k&7)&1)d+=`M${c+.5} ${r+.18}a.32 .32 0 1 0 .001 0`;}
+  let o=`<path class="ld" d="${d}"/>`;for(let k=0;k<i;k++)o+=seg(STOPS[k],STOPS[k+1],"rt");if(i<STOPS.length-1)o+=seg(STOPS[i],STOPS[i+1],"nx");
+  STOPS.forEach((s,k)=>{if(k===0||k===STOPS.length-1&&i<k)return;const [x,y]=xy(s);if(k<i)o+=`<circle class="vs" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r=".55"/>`;else if(k===i+1)o+=`<circle class="nxs" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r=".7"/>`;else if(k>i)o+=`<circle class="fu" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r=".45"/>`;});
+  const [hx,hy]=xy(STOPS[0]);o+=`<rect x="${(hx-.6).toFixed(2)}" y="${(hy-.6).toFixed(2)}" width="1.2" height="1.2" rx=".2" class="vs"/>`;
+  const [cx,cy]=xy(STOPS[i]);o+=`<circle class="pl" cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="1"/><circle class="cur" cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="1"/>`;
+  return `<svg viewBox="0 0 ${MAP.cols} ${MAP.rows}" role="img" aria-label="Dünya turu haritası">${o}</svg>`;}
+function openTour(){const t=tourCount(),i=stopOf(t),rg=regionOf(Math.max(1,i));show("tourv");
+  $("tvh").innerHTML=esc(STOPS[i][1]+" "+STOPS[i][0])+`<small>${esc(i===0?"Yolculuk başlıyor":i>=STOPS.length-1?"Tur tamamlandı":rg[2])}</small>`;
+  $("wm").innerHTML=mapSVG(i);
+  if(i<STOPS.length-1){const a=i*100,b=nextAt(i);$("tvn").innerHTML=`<div class="n"><span>${esc(STOPS[i+1][1]+" "+STOPS[i+1][0])}</span><span><b>${b-t}</b> kelime</span></div><div class="tb"><i style="width:${((t-a)/(b-a)*100).toFixed(1)}%"></i></div>`;}else $("tvn").innerHTML="";
+  let h="";for(const r of REGIONS){const dn=i>=r[1];h+=`<h3>${esc(r[2])}${dn?"<span>✓</span>":""}</h3>`;for(let k=r[0];k<=r[1];k++){const s=STOPS[k],at=k===STOPS.length-1?TOT:k*100;const cls=k<i||(k===i&&k===STOPS.length-1)?"ok":k===i?"cu":"lk";h+=`<div class="${cls}"><span>${s[1]}</span><span>${esc(s[0])}</span><em>${cls==="ok"?"✓":cls==="cu"?"📍":at}</em></div>`;}}
+  $("tvl").innerHTML=h;}
+function arrival(){const t=tourCount(),i=stopOf(t);let last=S.get("kw:ts");if(last==null){S.set("kw:ts",i);return "";}if(i<=last)return "";S.set("kw:ts",i);
+  const s=STOPS[i];let m=`<div class="arr">✈️ ${i>=STOPS.length-1?"Eve dönüş":"Yeni şehir"}: ${s[1]} ${esc(s[0])}`;const done=REGIONS.find(r=>r[1]>last&&r[1]<=i);if(done)m+=`<small>🎉 ${esc(done[2])} tamamlandı</small>`;return m+"</div>";}
+$("tourb").onclick=openTour;$("tvx").onclick=()=>{show("home");drawHome();};
 $("go").onclick=start;$("more").onclick=start;
 $("qx").onclick=()=>{show("home");drawHome();};$("home2").onclick=()=>{show("home");drawHome();};
 $("opts").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(+b.dataset.k);});
