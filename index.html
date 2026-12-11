@@ -105,7 +105,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
 <section class="scr" id="quiz" hidden>
   <div class="qh"><button class="x" id="qx" aria-label="Kapat">×</button><div class="pb"><i id="qp"></i></div><span class="qn" id="qn"></span></div>
-  <div class="card" id="card"><span class="new" id="qnew"></span><b class="big" id="qw"></b><span class="tag" id="qt"></span></div>
+  <div class="card" id="card"><span class="new" id="qnew" lang="en"></span><b class="big" id="qw"></b><span class="tag" id="qt" lang="en"></span></div>
   <div class="opts" id="opts"></div>
   <button id="nx" hidden aria-label="Devam">›</button>
 </section>
@@ -3111,8 +3111,8 @@ enquiry|n|soruşturma, bilgi talebi|B2
 downwards|o|aşağıya doğru|B2`;
 const GROUPS=["begin start", "let allow", "have own", "get gain earn win receive", "achieve succeed", "notice realize", "close shut", "choose pick", "talk speak chat", "fix repair", "save rescue", "think suppose consider", "hope expect", "answer reply respond", "behave act treat", "raise lift increase rise", "finish complete", "include contain", "describe explain", "need require", "hurt damage", "manage lead", "prevent avoid", "hurry rush", "discuss argue", "information knowledge", "hour clock", "skill ability", "goal purpose", "feeling sense", "trip journey", "boss manager", "lady woman", "person human people", "weather air", "photo picture image", "test exam", "big large huge great", "little small tiny", "beautiful pretty nice fine", "wonderful great amazing perfect", "terrible bad", "certain sure", "likely possible", "usual normal", "common popular", "current recent", "tall long", "fast quick", "after later", "only just", "maybe probably", "really actually", "also too", "very too", "but however", "often usually", "everybody everyone", "somebody someone", "anybody anyone", "maths mathematics", "lab laboratory", "photo photograph", "phone telephone", "ad advertisement", "movie film", "pants trousers", "vacation holiday", "soccer football", "lorry truck", "pupil student", "tale story", "convince persuade", "intelligent clever smart", "huge enormous massive giant", "afraid scared frightened", "terrible awful horrible", "glad pleased happy delighted", "mum mother", "dad father", "till until", "though although", "however nevertheless", "fast rapid quick", "start launch", "pick select choose", "look stare", "shout scream", "begin start", "crucial vital essential"];
 
-const APPV="3";
-const W=[],IDX={},TYP={v:"fiil",n:"isim",a:"sıfat",o:""},LVS=["A1","A2","B1","B2"];
+const APPV="4";
+const W=[],IDX={},TYP={v:"verb",n:"noun",a:"adjective",o:""},LVS=["A1","A2","B1","B2"];
 RAW.split("\n").forEach((l,i)=>{const [k,t,m,lv]=l.split("|");W.push({k,w:k.replace(/\s*\(.*?\)/g,""),t,m,lv,i});IDX[k]=W.length-1;});
 const GRP={};GROUPS.forEach((g,k)=>g.split(" ").forEach(w=>(GRP[w]=GRP[w]||[]).push(k)));
 const GENERIC=new Set("etmek olmak yapmak vermek almak kalmak çekmek atmak kurmak bulunmak gelmek geçmek durmak sallamak görmek bakmak getirmek koymak çıkarmak çıkmak".split(" "));
@@ -3172,7 +3172,7 @@ function ask(){
   const opts=shuf([x,...distract(x)]);
   cur={x,dir,opts,first:!Q.a.includes(w)};
   $("qp").style.width=(Q.i/Q.q.length*100)+"%";$("qn").textContent=(Q.i+1)+" / "+Q.q.length;
-  $("qnew").textContent=M[w]?"":"yeni";
+  $("qnew").textContent=M[w]?"":"new";
   const qw=$("qw");qw.textContent=dir?x.m:x.w;qw.classList.toggle("tr",!!dir);
   $("qt").textContent=(TYP[x.t]?TYP[x.t]+" · ":"")+x.lv;
   $("opts").innerHTML=opts.map((o,k)=>`<button data-k="${k}" class="${dir?"en":""}">${esc(dir?o.w:o.m)}</button>`).join("");
