@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="1000 Words">
+<meta name="theme-color" content="#d6156c">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<title>1000 Words</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#1a1a1a;--mut:#6b6b6b;--line:#1a1a1a;--soft:#f3f3f3;--ok:#18995a;--okbg:#dff5e8;--no:#d11a2a;--nobg:#ffe1e1;--acc:#d6156c;--accbg:#fbe0ec;--acct:#5c0f33}
+:root[data-skin=blue]{--acc:#1d8ad3;--accbg:#dceefa;--acct:#0b3556}
+:root[data-skin=yellow]{--acc:#e5501a;--accbg:#fff1ad;--acct:#4a3300}
+:root[data-skin=lilac]{--acc:#3a2aa0;--accbg:#e3d9f6;--acct:#2a1d5e}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overscroll-behavior:none;touch-action:manipulation}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.big{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:850}
+.scr{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:12px 18px 18px}
+.scr[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* home */
+.hd{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.stk{display:inline-flex;align-items:center;gap:4px;background:#FAEEDA;color:#633806;border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px}
+.stk[hidden]{visibility:hidden;display:inline-flex}
+.skinb{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:conic-gradient(#d6156c 0 25%,#1d8ad3 0 50%,#e5501a 0 75%,#3a2aa0 0);box-shadow:inset 0 0 0 3px var(--bg)}
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:10px 0}
+.ring{position:relative;width:min(64vw,250px);aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .tr{stroke:var(--soft)}.ring .fg{stroke:var(--acc);transition:stroke-dashoffset .6s}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .c b{font-size:clamp(54px,17vw,78px);line-height:1}
+.ring .c small{color:var(--mut);font-weight:600;font-size:15px;margin-top:4px}
+.ring.dn .fg{stroke:var(--ok)}.ring.dn .c b{color:var(--ok)}
+#go{min-width:min(70vw,260px);min-height:58px;border-radius:16px;background:var(--acc);color:#fff;font-size:20px;font-weight:700;box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 35%,transparent);transition:transform .1s}
+#go:active{transform:scale(.97)}
+.tot{padding:6px 2px 4px}
+.tot .n{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;color:var(--mut);font-size:14px;margin-bottom:6px}
+.tot .n b{color:var(--ink);font-size:22px}
+.bar{height:10px;border-radius:6px;background:var(--soft);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}.bar .l{background:var(--ok)}.bar .s{background:color-mix(in srgb,var(--acc) 40%,#fff)}
+.lg{display:flex;gap:14px;margin-top:8px;font-size:13px;color:var(--mut)}
+.lg span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:0}
+.lg .l::before{background:var(--ok)}.lg .s::before{background:color-mix(in srgb,var(--acc) 40%,#fff)}
+
+/* quiz */
+.qh{display:flex;align-items:center;gap:12px;min-height:44px}
+.x{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);font-size:22px;line-height:1;flex:none;display:grid;place-items:center}
+.pb{flex:1;height:8px;border-radius:5px;background:var(--soft);overflow:hidden}.pb i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.qn{font-weight:700;font-size:14px;color:var(--mut);min-width:3.6em;text-align:right}
+.card{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px 4px;gap:8px}
+.tag{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acct);background:var(--accbg);border-radius:999px;padding:3px 11px}
+.tag:empty{visibility:hidden}
+.new{font-size:12px;font-weight:700;color:var(--acc)}
+#qw{font-size:clamp(34px,11vw,54px);line-height:1.08;word-break:break-word;margin:2px 0}
+#qw.tr{font-family:Inter,sans-serif;font-stretch:100%;font-weight:700;font-size:clamp(26px,8vw,38px)}
+.opts{display:grid;gap:10px;padding-bottom:6px}
+.opts button{min-height:58px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:18px;font-weight:600;padding:8px 14px;text-align:center;transition:transform .08s,background .15s}
+.opts button:active{transform:scale(.98)}
+.opts button.en{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;font-size:20px}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:#0b6b3b}
+.opts button.no{background:var(--nobg);border-color:var(--no);color:#a1101d;animation:sh .3s}
+.opts button.dim{opacity:.45}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#nx{min-height:56px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:24px;font-weight:700;margin-top:4px}
+#nx[hidden]{display:none}
+.card.pop{animation:pp .25s ease-out}
+@keyframes pp{from{opacity:0;transform:translateY(8px)}}
+
+/* done */
+.dw{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 0;text-align:center}
+.ck{width:92px;height:92px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:50px;animation:pp .35s ease-out}
+.sc{font-size:44px;line-height:1.1;margin-top:10px}
+.sc small{font-size:22px;color:var(--mut)}
+.wl{width:100%;margin-top:18px;text-align:left;border-top:2px solid var(--ink)}
+.wl div{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid #e6e6e6;font-size:16px}
+.wl b{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800}
+.wl span{color:var(--mut);text-align:right}
+.db{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.db button{min-height:56px;border-radius:14px;font-size:20px;font-weight:700}
+#more{background:var(--acc);color:#fff}#home2{background:var(--soft)}
+</style>
+</head>
+<body>
+
+<section class="scr" id="home">
+  <div class="hd"><span class="stk" id="stk" hidden></span><button class="skinb" id="skin" aria-label="Tema"></button></div>
+  <div class="hero">
+    <div class="ring" id="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tr" cx="50" cy="50" r="44" fill="none" stroke-width="9"/><circle class="fg" id="rfg" cx="50" cy="50" r="44" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="276.46"/></svg><div class="c"><b class="big" id="rn">0</b><small id="rl">today</small></div></div>
+    <button id="go">Start</button>
+  </div>
+  <div class="tot"><div class="n"><span><b class="big" id="tl">0</b> / 1000</span><span id="ts"></span></div><div class="bar"><i class="l" id="bl"></i><i class="s" id="bs"></i></div><div class="lg"><span class="l">learned</span><span class="s">seen</span></div></div>
+</section>
+
+<section class="scr" id="quiz" hidden>
+  <div class="qh"><button class="x" id="qx" aria-label="Kapat">×</button><div class="pb"><i id="qp"></i></div><span class="qn" id="qn"></span></div>
+  <div class="card" id="card"><span class="new" id="qnew"></span><b class="big" id="qw"></b><span class="tag" id="qt"></span></div>
+  <div class="opts" id="opts"></div>
+  <button id="nx" hidden aria-label="Devam">›</button>
+</section>
+
+<section class="scr" id="done" hidden>
+  <div class="dw"><div class="ck">✓</div><div class="sc big" id="ds"></div><div id="dk"></div><div class="wl" id="dl"></div></div>
+  <div class="db"><button id="home2" aria-label="Ana ekran">⌂</button><button id="more">+10</button></div>
+</section>
+
+<script>
+const RAW=`be|v|olmak
+have|v|sahip olmak
+like|v|hoşlanmak
+do|v|yapmak
+get|v|almak, elde etmek
+know|v|bilmek
+see|v|görmek
+make|v|yapmak, yaratmak
+think|v|düşünmek
+want|v|istemek
+go|v|gitmek
+need|v|ihtiyaç duymak
+work|v|çalışmak
+take|v|almak, götürmek
+say|v|söylemek
+last|v|sürmek (zaman)
+love|v|sevmek, aşık olmak
+look|v|bakmak
+use|v|kullanmak
+come|v|gelmek
+find|v|bulmak
+help|v|yardım etmek
+own|v|sahip olmak
+give|v|vermek
+show|v|göstermek
+feel|v|hissetmek
+keep|v|tutmak, saklamak
+play|v|oynamak
+let|v|izin vermek
+set|v|ayarlamak, kurmak
+start|v|başlamak, başlatmak
+live|v|yaşamak
+change|v|değiştirmek
+read|v|okumak
+tell|v|anlatmak
+mean|v|anlamına gelmek, kastetmek
+support|v|desteklemek
+stop|v|durmak, durdurmak
+call|v|aramak (telefonla), çağırmak
+believe|v|inanmak
+try|v|denemek
+run|v|koşmak
+order|v|sipariş etmek
+open|v|açmak
+thank|v|teşekkür etmek
+hope|v|umut etmek
+talk|v|konuşmak
+mind|v|aldırmak, sakıncası olmak
+pay|v|ödemek
+become|v|haline gelmek
+control|v|denetlemek, kontrol etmek
+win|v|kazanmak (yarış, oyun)
+remember|v|hatırlamak
+matter|v|önemli olmak
+understand|v|anlamak
+hit|v|vurmak
+close|v|kapatmak
+move|v|hareket etmek, taşınmak
+wait|v|beklemek
+cause|v|neden olmak
+ask|v|sormak
+leave|v|ayrılmak, bırakmak
+watch|v|izlemek
+stay|v|kalmak
+turn|v|dönmek, çevirmek
+buy|v|satın almak
+report|v|bildirmek, rapor etmek
+deal|v|ilgilenmek, uğraşmak
+check|v|kontrol etmek
+act|v|davranmak, rol yapmak
+plan|v|planlamak
+bring|v|getirmek
+meet|v|tanışmak, buluşmak
+experience|v|deneyimlemek
+study|v|ders çalışmak
+cut|v|kesmek
+cost|v|mal olmak
+hear|v|duymak
+fight|v|kavga etmek, savaşmak
+rest|v|dinlenmek
+miss|v|özlemek, kaçırmak
+include|v|içermek, dahil etmek
+lead|v|önderlik etmek
+share|v|paylaşmak
+hold|v|elinde tutmak
+happen|v|olmak, meydana gelmek
+return|v|geri dönmek
+break|v|kırmak
+wish|v|dilemek
+learn|v|öğrenmek
+answer|v|cevaplamak
+design|v|tasarlamak
+guess|v|tahmin etmek
+press|v|bastırmak, basmak
+provide|v|sağlamak
+stand|v|ayakta durmak
+follow|v|takip etmek
+save|v|kurtarmak, biriktirmek
+fall|v|düşmek
+eat|v|yemek yemek
+drive|v|araba sürmek
+trust|v|güvenmek
+review|v|gözden geçirmek
+send|v|göndermek
+hate|v|nefret etmek
+complete|v|tamamlamak
+add|v|eklemek
+kill|v|öldürmek
+enjoy|v|keyif almak
+attack|v|saldırmak
+seem|v|gibi görünmek
+lose|v|kaybetmek
+continue|v|devam etmek
+walk|v|yürümek
+cover|v|örtmek, kaplamak
+increase|v|artırmak, artmak
+pick|v|seçmek, toplamak
+sign|v|imzalamak
+die|v|ölmek
+listen|v|dinlemek
+forget|v|unutmak
+offer|v|teklif etmek
+pass|v|geçmek
+sleep|v|uyumak
+risk|v|riske atmak
+build|v|inşa etmek
+visit|v|ziyaret etmek
+write|v|yazmak
+speak|v|konuşmak (bir dil)
+respect|v|saygı duymak
+create|v|yaratmak, oluşturmak
+allow|v|izin vermek
+expect|v|ummak, beklemek
+beat|v|yenmek, dövmek
+travel|v|seyahat etmek
+join|v|katılmak
+cross|v|karşıya geçmek
+focus|v|odaklanmak
+consider|v|göz önünde bulundurmak
+drop|v|düşürmek
+contact|v|iletişime geçmek
+sell|v|satmak
+spend|v|harcamak
+agree|v|aynı fikirde olmak
+clean|v|temizlemek
+search|v|aramak (bir şeyi)
+fit|v|uymak, sığmak
+judge|v|yargılamak
+fear|v|korkmak
+reach|v|ulaşmak
+hurt|v|incitmek, acıtmak
+dance|v|dans etmek
+wonder|v|merak etmek
+wear|v|giymek
+imagine|v|hayal etmek
+protect|v|korumak
+lack|v|eksik olmak
+choose|v|seçmek
+finish|v|bitirmek
+touch|v|dokunmak
+dream|v|rüya görmek, hayal kurmak
+sit|v|oturmak
+grow|v|büyümek, yetiştirmek
+drink|v|içmek
+notice|v|fark etmek
+damage|v|zarar vermek
+doubt|v|şüphe etmek
+explain|v|açıklamak
+carry|v|taşımak
+plant|v|dikmek (bitki)
+catch|v|yakalamak
+avoid|v|kaçınmak
+appear|v|ortaya çıkmak
+serve|v|hizmet etmek, servis etmek
+receive|v|teslim almak
+ride|v|binmek
+accept|v|kabul etmek
+exchange|v|takas etmek, değiş tokuş etmek
+begin|v|başlamak
+lie|v|yalan söylemek, uzanmak
+worry|v|endişelenmek
+demand|v|talep etmek
+remain|v|geriye kalmak
+realize|v|farkına varmak
+throw|v|atmak, fırlatmak
+count|v|saymak
+pull|v|çekmek
+push|v|itmek
+draw|v|çizmek
+apply|v|başvurmak
+rise|v|yükselmek
+enter|v|girmek
+spread|v|yaymak
+waste|v|boşa harcamak
+gain|v|kazanmak, elde etmek
+improve|v|iyileştirmek
+prevent|v|önlemek
+handle|v|başa çıkmak
+require|v|gerektirmek
+decide|v|karar vermek
+produce|v|üretmek
+influence|v|etkilemek
+shut|v|kapamak
+prove|v|kanıtlamak
+copy|v|kopyalamak
+wake|v|uyanmak
+stick|v|yapıştırmak
+suggest|v|önermek
+raise|v|yükseltmek, kaldırmak
+develop|v|geliştirmek
+fly|v|uçmak
+fix|v|tamir etmek, düzeltmek
+surprise|v|şaşırtmak
+treat|v|davranmak, tedavi etmek
+roll|v|yuvarlamak
+guide|v|rehberlik etmek
+appreciate|v|takdir etmek
+mention|v|bahsetmek
+reduce|v|azaltmak
+kick|v|tekmelemek
+promise|v|söz vermek
+mix|v|karıştırmak
+remove|v|çıkarmak, gidermek
+warm|v|ısıtmak
+jump|v|zıplamak
+download|v|indirmek
+express|v|ifade etmek
+teach|v|öğretmek
+feed|v|beslemek
+discuss|v|görüşmek, tartışmak
+laugh|v|gülmek
+pack|v|bavul hazırlamak, paketlemek
+cook|v|yemek pişirmek
+measure|v|ölçmek
+fill|v|doldurmak
+smile|v|gülümsemek
+escape|v|kaçmak
+blame|v|suçlamak
+struggle|v|mücadele etmek
+fail|v|başarısız olmak
+recommend|v|tavsiye etmek
+hang|v|asmak
+cry|v|ağlamak
+deserve|v|hak etmek
+blow|v|üflemek
+kiss|v|öpmek
+replace|v|yerine koymak
+admit|v|itiraf etmek
+rent|v|kiralamak
+prefer|v|tercih etmek
+achieve|v|başarmak
+afford|v|parası yetmek
+chat|v|sohbet etmek
+describe|v|tarif etmek, betimlemek
+identify|v|tanımlamak, belirlemek
+suppose|v|sanmak, varsaymak
+prepare|v|hazırlamak
+attend|v|katılmak (toplantı, ders)
+deliver|v|teslim etmek
+crash|v|çarpmak, çakılmak
+hide|v|saklamak, saklanmak
+manage|v|idare etmek, yönetmek
+sing|v|şarkı söylemek
+print|v|yazdırmak
+calm|v|sakinleştirmek
+quit|v|bırakmak (iş, alışkanlık)
+burn|v|yakmak, yanmak
+respond|v|karşılık vermek
+destroy|v|yok etmek
+paint|v|boyamak
+recognize|v|tanımak
+survive|v|hayatta kalmak
+grab|v|kapmak
+lock|v|kilitlemek
+lift|v|kaldırmak
+reply|v|yanıtlamak
+contain|v|içinde bulundurmak
+repeat|v|tekrarlamak
+celebrate|v|kutlamak
+earn|v|para kazanmak
+ignore|v|görmezden gelmek
+rush|v|koşturmak
+rescue|v|kurtarmak (tehlikeden)
+defend|v|savunmak
+wash|v|yıkamak
+argue|v|tartışmak, atışmak
+compare|v|karşılaştırmak
+suffer|v|acı çekmek
+encourage|v|cesaretlendirmek
+reveal|v|ortaya çıkarmak
+solve|v|çözmek
+steal|v|çalmak (hırsızlık)
+repair|v|onarmak
+marry|v|evlenmek
+confirm|v|onaylamak
+hire|v|işe almak
+discover|v|keşfetmek
+refuse|v|reddetmek
+bother|v|rahatsız etmek
+arrive|v|varmak
+belong|v|ait olmak
+connect|v|bağlamak, bağlantı kurmak
+remind|v|hatırlatmak
+regret|v|pişman olmak
+collect|v|toplamak, biriktirmek
+introduce|v|tanıtmak
+spell|v|hecelemek
+pretend|v|-mış gibi yapmak
+shake|v|sallamak
+explore|v|gezip keşfetmek
+invite|v|davet etmek
+relax|v|rahatlamak
+succeed|v|başarılı olmak
+recover|v|iyileşmek
+breathe|v|nefes almak
+forgive|v|affetmek
+complain|v|şikayet etmek
+climb|v|tırmanmak
+swim|v|yüzmek
+depend|v|bağlı olmak
+wrap|v|sarmak
+cancel|v|iptal etmek
+apologize|v|özür dilemek
+hurry|v|acele etmek
+disappear|v|kaybolmak
+shout|v|bağırmak
+insist|v|ısrar etmek
+warn|v|uyarmak
+behave|v|davranmak
+borrow|v|ödünç almak
+organize|v|düzenlemek, organize etmek
+translate|v|çevirmek (dil)
+lend|v|ödünç vermek
+bake|v|fırında pişirmek
+boil|v|kaynatmak
+time|n|zaman
+people|n|insanlar
+back|n|sırt
+way|n|yol, yöntem
+year|n|yıl
+right|n|hak
+day|n|gün
+world|n|dünya
+life|n|hayat
+man|n|adam
+home|n|ev, yuva
+part|n|parça, bölüm
+thing|n|şey
+game|n|oyun
+place|n|yer
+house|n|ev (bina)
+school|n|okul
+end|n|son
+team|n|takım
+family|n|aile
+money|n|para
+second|n|saniye
+number|n|sayı
+night|n|gece
+city|n|şehir
+name|n|isim
+company|n|şirket
+government|n|hükümet
+group|n|grup
+top|n|üst, tepe
+week|n|hafta
+business|n|ticaret, iş dünyası
+care|n|bakım, özen
+system|n|sistem
+person|n|kişi
+case|n|durum, vaka
+point|n|nokta
+water|n|su
+power|n|güç
+music|n|müzik
+head|n|baş, kafa
+job|n|iş (meslek)
+side|n|taraf, yan
+service|n|hizmet
+line|n|çizgi, sıra
+party|n|parti
+season|n|mevsim
+country|n|ülke
+area|n|bölge
+law|n|kanun
+war|n|savaş
+story|n|hikaye
+kind|n|tür, çeşit
+car|n|araba
+face|n|yüz
+health|n|sağlık
+news|n|haberler
+information|n|bilgi
+book|n|kitap
+video|n|video
+hand|n|el
+fact|n|olgu, gerçek
+level|n|seviye
+half|n|yarım
+problem|n|sorun
+body|n|vücut
+office|n|ofis
+food|n|yiyecek
+death|n|ölüm
+guy|n|adam, herif
+room|n|oda
+history|n|tarih (geçmiş)
+research|n|araştırma
+university|n|üniversite
+girl|n|kız
+friend|n|arkadaş
+air|n|hava (soluduğumuz)
+idea|n|fikir
+class|n|sınıf
+past|n|geçmiş
+woman|n|kadın
+question|n|soru
+human|n|insan
+data|n|veri
+community|n|topluluk
+morning|n|sabah
+light|n|ışık
+police|n|polis
+future|n|gelecek
+reason|n|sebep
+age|n|yaş
+heart|n|kalp
+form|n|form, biçim
+child|n|çocuk
+phone|n|telefon
+fire|n|ateş
+art|n|sanat
+market|n|pazar
+building|n|bina
+education|n|eğitim
+son|n|oğul
+street|n|sokak
+list|n|liste
+front|n|ön
+type|n|tür, tip
+example|n|örnek
+father|n|baba
+word|n|kelime
+baby|n|bebek
+chance|n|fırsat, olasılık
+process|n|süreç
+song|n|şarkı
+action|n|eylem
+month|n|ay (takvim)
+mother|n|anne
+moment|n|an
+town|n|kasaba
+road|n|yol (araç yolu)
+field|n|tarla
+issue|n|mesele
+wife|n|eş (kadın)
+price|n|fiyat
+space|n|uzay, boşluk
+energy|n|enerji
+project|n|proje
+land|n|kara, arazi
+date|n|tarih (gün), randevu
+position|n|konum, pozisyon
+record|n|kayıt
+total|n|toplam
+film|n|film
+test|n|test, deneme
+sense|n|his, anlam
+view|n|manzara, görüş
+player|n|oyuncu
+couple|n|çift
+star|n|yıldız
+hour|n|saat (süre)
+member|n|üye
+result|n|sonuç
+event|n|olay, etkinlik
+middle|n|orta
+boy|n|erkek çocuk
+king|n|kral
+gold|n|altın
+park|n|park
+movie|n|film
+bank|n|banka
+relationship|n|ilişki
+value|n|değer
+ground|n|yer, zemin
+source|n|kaynak
+meeting|n|toplantı
+bill|n|fatura
+sound|n|ses
+picture|n|resim
+step|n|adım
+feeling|n|duygu
+size|n|beden, boyut
+amount|n|miktar
+match|n|maç
+key|n|anahtar
+page|n|sayfa
+science|n|bilim
+attention|n|dikkat
+cup|n|fincan
+brother|n|erkek kardeş
+quality|n|kalite
+character|n|karakter
+oil|n|yağ, petrol
+dog|n|köpek
+language|n|dil
+blood|n|kan
+decision|n|karar
+technology|n|teknoloji
+situation|n|durum
+website|n|web sitesi
+door|n|kapı
+hair|n|saç
+choice|n|seçim
+voice|n|ses (insan sesi)
+daughter|n|kız evlat
+paper|n|kağıt
+bed|n|yatak
+hospital|n|hastane
+career|n|kariyer
+practice|n|pratik, alıştırma
+sea|n|deniz
+success|n|başarı
+goal|n|hedef
+earth|n|dünya (gezegen)
+internet|n|internet
+table|n|masa
+truth|n|gerçek, doğruluk
+wall|n|duvar
+box|n|kutu
+card|n|kart
+percent|n|yüzde
+note|n|not
+piece|n|parça
+river|n|nehir
+pain|n|ağrı, acı
+culture|n|kültür
+eye|n|göz
+effect|n|etki
+student|n|öğrenci
+peace|n|barış
+century|n|yüzyıl
+difference|n|fark
+station|n|istasyon
+island|n|ada
+gas|n|gaz, benzin
+husband|n|koca
+ice|n|buz
+message|n|mesaj
+speed|n|hız
+kid|n|çocuk (gündelik)
+minute|n|dakika
+nature|n|doğa
+computer|n|bilgisayar
+sun|n|güneş
+photo|n|fotoğraf
+manager|n|müdür
+train|n|tren
+ability|n|yetenek
+knowledge|n|bilgi birikimi
+leader|n|lider
+product|n|ürün
+letter|n|mektup, harf
+hotel|n|otel
+sister|n|kız kardeş
+opportunity|n|fırsat
+lady|n|hanımefendi
+rule|n|kural
+image|n|görüntü
+brain|n|beyin
+opinion|n|görüş, düşünce
+floor|n|kat, zemin
+ship|n|gemi
+weekend|n|hafta sonu
+direction|n|yön
+beach|n|plaj
+secret|n|sır
+fan|n|hayran, taraftar
+cash|n|nakit
+skin|n|cilt, deri
+luck|n|şans
+color|n|renk
+address|n|adres
+competition|n|yarışma
+marriage|n|evlilik
+doctor|n|doktor
+machine|n|makine
+fish|n|balık
+trip|n|gezi
+crime|n|suç
+shop|n|dükkan
+teacher|n|öğretmen
+purpose|n|amaç
+advice|n|tavsiye
+foot|n|ayak
+weather|n|hava durumu
+meaning|n|anlam
+camera|n|kamera
+environment|n|çevre
+economy|n|ekonomi
+coast|n|sahil
+evening|n|akşam
+coffee|n|kahve
+library|n|kütüphane
+queen|n|kraliçe
+freedom|n|özgürlük
+heat|n|ısı
+condition|n|koşul
+interview|n|mülakat
+app|n|uygulama
+tree|n|ağaç
+glass|n|bardak, cam
+screen|n|ekran
+distance|n|mesafe
+traffic|n|trafik
+airport|n|havalimanı
+wind|n|rüzgar
+solution|n|çözüm
+engine|n|motor
+bottom|n|alt, dip
+partner|n|ortak, eş
+bus|n|otobüs
+wedding|n|düğün
+mouth|n|ağız
+brand|n|marka
+lake|n|göl
+village|n|köy
+benefit|n|fayda
+budget|n|bütçe
+hill|n|tepe
+seat|n|koltuk
+ring|n|yüzük
+animal|n|hayvan
+memory|n|hafıza, anı
+window|n|pencere
+stone|n|taş
+adult|n|yetişkin
+artist|n|sanatçı
+bag|n|çanta
+television|n|televizyon
+trouble|n|dert, sorun
+dinner|n|akşam yemeği
+cat|n|kedi
+gift|n|hediye
+wood|n|tahta, odun
+advantage|n|avantaj
+patient|n|hasta
+garden|n|bahçe
+birth|n|doğum
+bridge|n|köprü
+dress|n|elbise
+apple|n|elma
+horse|n|at
+map|n|harita
+boss|n|patron
+birthday|n|doğum günü
+driver|n|sürücü
+corner|n|köşe
+farm|n|çiftlik
+file|n|dosya
+magazine|n|dergi
+edge|n|kenar
+taste|n|tat
+arm|n|kol
+tea|n|çay
+mountain|n|dağ
+medicine|n|ilaç
+sport|n|spor
+afternoon|n|öğleden sonra
+clothes|n|kıyafetler
+plane|n|uçak
+sky|n|gökyüzü
+emergency|n|acil durum
+failure|n|başarısızlık
+shape|n|şekil
+rain|n|yağmur
+accident|n|kaza
+museum|n|müze
+boat|n|tekne
+forest|n|orman
+moon|n|ay (gökteki)
+enemy|n|düşman
+crowd|n|kalabalık
+ocean|n|okyanus
+chair|n|sandalye
+writer|n|yazar
+behavior|n|davranış
+debt|n|borç
+sugar|n|şeker
+restaurant|n|restoran
+hero|n|kahraman
+girlfriend|n|kız arkadaş
+email|n|e-posta
+mistake|n|hata
+lawyer|n|avukat
+milk|n|süt
+lunch|n|öğle yemeği
+snow|n|kar
+holiday|n|tatil
+leg|n|bacak
+storm|n|fırtına
+kitchen|n|mutfak
+journey|n|yolculuk
+actor|n|aktör
+apartment|n|daire
+temperature|n|sıcaklık
+fault|n|kusur, suç
+truck|n|kamyon
+meat|n|et
+shirt|n|gömlek
+bird|n|kuş
+neck|n|boyun
+chicken|n|tavuk
+wave|n|dalga
+orange|n|portakal
+breakfast|n|kahvaltı
+ticket|n|bilet
+customer|n|müşteri
+salt|n|tuz
+newspaper|n|gazete
+danger|n|tehlike
+prize|n|ödül
+boyfriend|n|erkek arkadaş
+sentence|n|cümle
+guest|n|misafir
+parent|n|ebeveyn
+fruit|n|meyve
+bottle|n|şişe
+detail|n|ayrıntı
+cheese|n|peynir
+tool|n|alet
+noise|n|gürültü
+rice|n|pirinç
+plate|n|tabak
+joy|n|sevinç
+bathroom|n|banyo
+hat|n|şapka
+bike|n|bisiklet
+cake|n|pasta
+nose|n|burun
+bread|n|ekmek
+shoulder|n|omuz
+shower|n|duş
+pocket|n|cep
+finger|n|parmak
+lesson|n|ders
+mirror|n|ayna
+egg|n|yumurta
+bedroom|n|yatak odası
+cloud|n|bulut
+uncle|n|amca, dayı
+clock|n|duvar saati
+ear|n|kulak
+skill|n|beceri
+flower|n|çiçek
+knife|n|bıçak
+cousin|n|kuzen
+pen|n|kalem
+coat|n|palto, mont
+salary|n|maaş
+juice|n|meyve suyu
+knee|n|diz
+jacket|n|ceket
+toilet|n|tuvalet
+exam|n|sınav
+menu|n|menü
+shoe|n|ayakkabı
+habit|n|alışkanlık
+aunt|n|teyze, hala
+grandmother|n|büyükanne
+homework|n|ödev
+neighbor|n|komşu
+potato|n|patates
+tooth|n|diş
+password|n|şifre
+fridge|n|buzdolabı
+vegetable|n|sebze
+towel|n|havlu
+umbrella|n|şemsiye
+new|a|yeni
+other|a|diğer
+good|a|iyi
+first|a|ilk, birinci
+great|a|harika, büyük
+best|a|en iyi
+long|a|uzun
+same|a|aynı
+better|a|daha iyi
+little|a|küçük, az
+old|a|eski, yaşlı
+high|a|yüksek
+next|a|sonraki
+big|a|büyük
+sure|a|emin
+free|a|özgür, bedava
+left|a|sol
+few|a|birkaç, az sayıda
+real|a|gerçek
+different|a|farklı
+full|a|dolu
+bad|a|kötü
+hard|a|zor, sert
+small|a|ufak
+white|a|beyaz
+whole|a|bütün
+black|a|siyah
+important|a|önemli
+early|a|erken
+young|a|genç
+local|a|yerel
+single|a|tek, bekar
+true|a|doğru
+large|a|geniş, iri
+wrong|a|yanlış
+pretty|a|hoş, sevimli
+nice|a|hoş
+possible|a|mümkün
+happy|a|mutlu
+late|a|geç
+special|a|özel
+low|a|alçak, düşük
+short|a|kısa
+red|a|kırmızı
+easy|a|kolay
+available|a|müsait, mevcut
+ready|a|hazır
+current|a|şimdiki, güncel
+clear|a|açık, net
+main|a|ana, başlıca
+fine|a|iyi, güzel
+beautiful|a|güzel
+strong|a|güçlü
+similar|a|benzer
+likely|a|muhtemel
+common|a|yaygın, ortak
+perfect|a|mükemmel
+private|a|özel (kişisel)
+dead|a|ölü
+certain|a|kesin, belli
+hot|a|sıcak
+cool|a|serin
+round|a|yuvarlak
+fast|a|hızlı
+blue|a|mavi
+green|a|yeşil
+natural|a|doğal
+serious|a|ciddi
+amazing|a|şaşırtıcı, harika
+poor|a|fakir, zavallı
+foreign|a|yabancı (ülke)
+simple|a|basit
+difficult|a|zor
+popular|a|popüler
+safe|a|güvenli
+modern|a|modern
+daily|a|günlük
+crazy|a|çılgın
+huge|a|kocaman
+deep|a|derin
+missing|a|kayıp
+recent|a|yakın zamandaki
+dark|a|karanlık, koyu
+straight|a|dümdüz
+cold|a|soğuk
+funny|a|komik
+normal|a|normal
+brown|a|kahverengi
+interesting|a|ilginç
+fair|a|adil
+quick|a|çabuk
+heavy|a|ağır
+wide|a|enli, geniş
+stupid|a|aptal
+rich|a|zengin
+necessary|a|gerekli
+sweet|a|tatlı
+sick|a|hasta
+broken|a|kırık
+slow|a|yavaş
+fat|a|şişman
+wonderful|a|harika
+sad|a|üzgün
+famous|a|ünlü
+smart|a|akıllı
+fresh|a|taze
+healthy|a|sağlıklı
+wild|a|vahşi
+dangerous|a|tehlikeli
+correct|a|doğru, hatasız
+proud|a|gururlu
+impossible|a|imkansız
+lucky|a|şanslı
+dear|a|sevgili
+rare|a|nadir
+alive|a|canlı, hayatta
+busy|a|meşgul
+excited|a|heyecanlı
+dry|a|kuru
+honest|a|dürüst
+useful|a|faydalı
+cheap|a|ucuz
+tired|a|yorgun
+terrible|a|berbat
+afraid|a|korkmuş
+expensive|a|pahalı
+yellow|a|sarı
+soft|a|yumuşak
+surprised|a|şaşırmış
+angry|a|kızgın
+weak|a|zayıf
+comfortable|a|rahat
+quiet|a|sessiz
+equal|a|eşit
+cute|a|şirin
+strange|a|garip
+friendly|a|arkadaş canlısı
+worried|a|endişeli
+tiny|a|minicik
+usual|a|olağan
+familiar|a|tanıdık
+bright|a|parlak
+upset|a|üzgün, morali bozuk
+empty|a|boş
+careful|a|dikkatli
+dirty|a|kirli
+wet|a|ıslak
+loud|a|yüksek sesli
+tall|a|uzun boylu
+hungry|a|aç
+boring|a|sıkıcı
+ugly|a|çirkin
+nervous|a|gergin
+delicious|a|lezzetli
+lazy|a|tembel
+with|o|ile
+but|o|ama
+so|o|bu yüzden
+if|o|eğer
+just|o|az önce, sadece
+about|o|hakkında
+what|o|ne
+when|o|ne zaman
+who|o|kim
+there|o|orada
+which|o|hangi
+how|o|nasıl
+also|o|ayrıca
+now|o|şimdi
+only|o|yalnızca
+after|o|sonra
+because|o|çünkü
+very|o|çok
+where|o|nerede
+really|o|gerçekten
+here|o|burada
+too|o|de / da, fazla
+before|o|önce
+why|o|neden
+still|o|hala
+never|o|asla
+through|o|içinden
+while|o|iken
+something|o|bir şey
+every|o|her
+between|o|arasında
+around|o|etrafında
+always|o|her zaman
+since|o|-den beri
+under|o|altında
+during|o|sırasında
+again|o|tekrar
+without|o|olmadan, -sız
+away|o|uzağa, uzakta
+until|o|-e kadar
+however|o|ancak, yine de
+already|o|zaten, çoktan
+today|o|bugün
+enough|o|yeterli
+later|o|daha sonra
+actually|o|aslında
+together|o|birlikte
+maybe|o|belki
+ago|o|önce (zaman)
+often|o|sık sık
+almost|o|neredeyse
+probably|o|muhtemelen
+soon|o|yakında
+although|o|-e rağmen
+near|o|yakınında
+behind|o|arkasında
+sometimes|o|bazen
+outside|o|dışarıda
+inside|o|içeride
+finally|o|sonunda
+usually|o|genellikle
+tonight|o|bu gece
+tomorrow|o|yarın
+yesterday|o|dün
+suddenly|o|aniden`;
+const GROUPS=["begin start", "let allow", "have own", "get gain earn win receive", "achieve succeed", "notice realize", "close shut", "choose pick", "talk speak chat", "fix repair", "save rescue", "think suppose consider", "hope expect", "answer reply respond", "behave act treat", "raise lift increase rise", "finish complete", "include contain", "describe explain", "need require", "hurt damage", "manage lead", "prevent avoid", "relax rest", "hurry rush", "discuss argue", "information knowledge", "hour clock", "skill ability", "goal purpose", "feeling sense", "trip journey", "boss manager", "lady woman", "person human people", "weather air", "photo picture image", "test exam", "big large huge great", "little small tiny", "beautiful pretty nice fine cute", "wonderful great amazing perfect", "terrible bad", "certain sure", "likely possible", "usual normal", "common popular", "current recent", "tall long", "fast quick", "after later", "only just", "maybe probably", "really actually", "also too", "very too", "but however", "often usually"];
+
+const APPV="1";
+const W=[],IDX={},TYP={v:"verb",n:"noun",a:"adjective",o:""};
+RAW.split("\n").forEach((l,i)=>{const [w,t,m]=l.split("|");W.push({w,t,m,i});IDX[w]=W.length-1;});
+const GRP={};GROUPS.forEach((g,k)=>g.split(" ").forEach(w=>(GRP[w]=GRP[w]||[]).push(k)));
+const GENERIC=new Set("etmek olmak yapmak vermek almak kalmak çekmek atmak kurmak bulunmak gelmek geçmek durmak sallamak görmek bakmak getirmek koymak çıkarmak çıkmak".split(" "));
+const base=p=>p.replace(/\(.*?\)/g,"").trim();
+const phr=x=>x.m.split(",").map(base);
+const head=p=>{const a=p.split(" ");return a.length>1&&!GENERIC.has(a[a.length-1])?a[a.length-1]:null;};
+function clash(a,b){
+  if((GRP[a.w]||[]).some(k=>(GRP[b.w]||[]).includes(k)))return true;
+  const pa=phr(a),pb=phr(b);
+  for(const x of pa)for(const y of pb){if(x===y)return true;if(a.t==="v"&&b.t==="v"){const hx=head(x)||x,hy=head(y)||y;if(hx===hy)return true;}}
+  return false;
+}
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function distract(x){const pool=shuf(W.filter(y=>y.t===x.t&&y!==x));const out=[];for(const y of pool){if(out.length===3)break;if(clash(x,y)||out.some(z=>clash(z,y)))continue;out.push(y);}return out;}
+
+const $=id=>document.getElementById(id);
+const S={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ld=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const dnum=s=>{const [a,b,c]=s.split("-").map(Number);return Math.round(Date.UTC(a,b-1,c)/864e5);};
+const today=()=>dnum(ld(new Date()));
+const INT=[1,2,4,8,16,32],LEARN=3,NEW=20,WIN=60;
+// kw:w = {word:[stage,due,wrong,right]}
+let M=S.get("kw:w")||{};
+const saveM=()=>S.set("kw:w",M);
+let Q=null;
+
+function newWords(n){const un=W.filter(x=>!M[x.w]&&!(Q&&Q.q.some(e=>e[0]===x.w)));return shuf(un.slice(0,WIN)).slice(0,n).map(x=>x.w);}
+function buildQueue(){
+  const t=today();
+  const due=Object.keys(M).filter(w=>IDX[w]!=null&&M[w][1]<=t).sort((a,b)=>M[a][1]-M[b][1]||M[a][0]-M[b][0]).slice(0,60);
+  Q={d:t,q:[],i:0,ok:0,bad:[],a:[],n:0};
+  const nw=newWords(due.length>40?10:NEW);
+  Q.q=shuf(due.map(w=>[w,Math.random()<.5?1:0]).concat(nw.map(w=>[w,0])));Q.n=Q.q.length;S.set("kw:q",Q);
+}
+function loadQ(){Q=S.get("kw:q");if(!Q||Q.d!==today())buildQueue();}
+
+function stats(){let l=0,s=0;for(const w in M){if(IDX[w]==null)continue;s++;if(M[w][0]>=LEARN)l++;}return {l,s};}
+function drawHome(){
+  loadQ();const st=stats(),left=Q.q.length-Q.i,dn=left<=0;
+  $("rn").textContent=dn?"✓":left;$("rl").textContent=dn?"":"today";
+  $("ring").classList.toggle("dn",dn);
+  const frac=Q.q.length?Q.i/Q.q.length:1;$("rfg").style.strokeDashoffset=(276.46*(1-frac)).toFixed(1);
+  $("go").textContent=dn?"+10":Q.i>0?"Continue":"Start";
+  $("tl").textContent=st.l;$("ts").textContent=st.s>st.l?st.s+" seen":"";
+  $("bl").style.width=(st.l/10)+"%";$("bs").style.width=((st.s-st.l)/10)+"%";
+  drawStreak();
+}
+function show(id){for(const s of ["home","quiz","done"])$(s).hidden=s!==id;window.scrollTo(0,0);}
+
+let cur=null,locked=false;
+function ask(){
+  if(Q.i>=Q.q.length)return finish();
+  const [w,dir]=Q.q[Q.i],x=W[IDX[w]];locked=false;
+  const opts=shuf([x,...distract(x)]);
+  cur={x,dir,opts,first:!Q.a.includes(w)};
+  $("qp").style.width=(Q.i/Q.q.length*100)+"%";$("qn").textContent=(Q.i+1)+" / "+Q.q.length;
+  $("qnew").textContent=M[w]?"":"new";
+  const qw=$("qw");qw.textContent=dir?x.m:x.w;qw.classList.toggle("tr",!!dir);
+  $("qt").textContent=TYP[x.t];
+  $("opts").innerHTML=opts.map((o,k)=>`<button data-k="${k}" class="${dir?"en":""}">${esc(dir?o.w:o.m)}</button>`).join("");
+  $("nx").hidden=true;
+  const c=$("card");c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop");
+}
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function pick(k){
+  if(locked||!cur)return;locked=true;
+  const {x,opts}=cur,ok=opts[k]===x,t=today(),bs=$("opts").children;
+  for(let j=0;j<bs.length;j++){if(opts[j]===x)bs[j].classList.add("ok");else if(j===k)bs[j].classList.add("no");else bs[j].classList.add("dim");}
+  if(cur.first){
+    const r=M[x.w];
+    if(!r)M[x.w]=ok?[LEARN,t+INT[LEARN],0,1]:[0,t+INT[0],1,0];
+    else if(ok){r[0]=Math.min(r[0]+1,INT.length-1);r[1]=t+INT[r[0]];r[3]++;}
+    else{r[0]=0;r[1]=t+INT[0];r[2]++;}
+    saveM();Q.a.push(x.w);if(ok)Q.ok++;
+  }
+  if(!ok){if(!Q.bad.includes(x.w))Q.bad.push(x.w);Q.q.splice(Math.min(Q.q.length,Q.i+4),0,[x.w,cur.dir?0:1]);}
+  Q.i++;S.set("kw:q",Q);
+  if(ok)setTimeout(ask,650);else{$("nx").hidden=false;}
+}
+function finish(){
+  markPlay();show("done");
+  const firstN=Q.a.length;
+  $("ds").innerHTML=Q.ok+"<small> / "+firstN+"</small>";
+  $("dk").innerHTML=streakNow()?'<span class="stk">🔥 '+streakNow()+'</span>':"";
+  $("dl").innerHTML=Q.bad.map(w=>{const x=W[IDX[w]];return `<div><b>${esc(x.w)}</b><span>${esc(x.m)}</span></div>`;}).join("");
+  $("dl").style.display=Q.bad.length?"":"none";
+}
+function start(){loadQ();if(Q.i>=Q.q.length){const nw=newWords(10);if(!nw.length)return;Q.q=Q.q.concat(nw.map(w=>[w,0]));S.set("kw:q",Q);}show("quiz");ask();}
+
+// streak
+function streakMiss(s){return s.last!=null?today()-s.last-1:99;}
+function streakNow(){const s=S.get("kw:streak")||{};return streakMiss(s)<=0?(s.n||0):0;}
+function markPlay(){const s=S.get("kw:streak")||{},t=today();if(s.last===t)return;S.set("kw:streak",{last:t,n:streakMiss(s)===0?(s.n||0)+1:1});}
+function drawStreak(){const n=streakNow(),e=$("stk");e.hidden=!n;e.textContent="🔥 "+n;}
+
+$("go").onclick=start;$("more").onclick=start;
+$("qx").onclick=()=>{show("home");drawHome();};$("home2").onclick=()=>{show("home");drawHome();};
+$("opts").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(+b.dataset.k);});
+$("nx").onclick=ask;
+document.addEventListener("keydown",e=>{if($("quiz").hidden)return;if(/^[1-4]$/.test(e.key))pick(+e.key-1);else if((e.key==="Enter"||e.key===" ")&&!$("nx").hidden){e.preventDefault();ask();}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("home").hidden)drawHome();});
+{const SK=["pink","blue","yellow","lilac"],TC={pink:"#d6156c",blue:"#1d8ad3",yellow:"#e5501a",lilac:"#3a2aa0"};let s=S.get("kw:skin");if(!SK.includes(s))s="pink";const ap=()=>{document.documentElement.dataset.skin=s;document.querySelector('meta[name=theme-color]').content=TC[s];};ap();$("skin").onclick=()=>{s=SK[(SK.indexOf(s)+1)%SK.length];S.set("kw:skin",s);ap();};}
+{const chk=()=>{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(!/^[0-9]+$/.test(v)||v===APPV)return;let seen=null;try{seen=sessionStorage.getItem("kw:v")}catch(e){}if(seen===v)return;try{sessionStorage.setItem("kw:v",v)}catch(e){}location.replace(location.pathname+"?v="+v+"&t="+Date.now());}).catch(()=>{});};chk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk();});}
+drawHome();
+</script>
+</body>
+</html>
