@@ -1,6 +1,7 @@
 {
- "name": "3000 Words",
- "short_name": "3000 Words",
+ "name": "3000 Kelime",
+ "short_name": "3000 Kelime",
+ "lang": "tr",
  "start_url": "./",
  "display": "standalone",
  "background_color": "#ffffff",

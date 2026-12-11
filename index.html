@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache">
@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="3000 Words">
+<meta name="apple-mobile-web-app-title" content="3000 Kelime">
 <meta name="theme-color" content="#d6156c">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<title>3000 Words</title>
+<title>3000 Kelime</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -97,10 +97,10 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <section class="scr" id="home">
   <div class="hd"><span class="stk" id="stk" hidden></span><button class="skinb" id="skin" aria-label="Tema"></button></div>
   <div class="hero">
-    <div class="ring" id="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tr" cx="50" cy="50" r="44" fill="none" stroke-width="9"/><circle class="fg" id="rfg" cx="50" cy="50" r="44" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="276.46"/></svg><div class="c"><b class="big" id="rn">0</b><small id="rl">today</small></div></div>
-    <button id="go">Start</button>
+    <div class="ring" id="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tr" cx="50" cy="50" r="44" fill="none" stroke-width="9"/><circle class="fg" id="rfg" cx="50" cy="50" r="44" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="276.46"/></svg><div class="c"><b class="big" id="rn">0</b><small id="rl">bugün</small></div></div>
+    <button id="go">Başla</button>
   </div>
-  <div class="tot"><div class="n"><span><b class="big" id="tl">0</b> / <span id="tt">3000</span></span><span id="ts"></span></div><div class="bar"><i class="l" id="bl"></i><i class="s" id="bs"></i></div><div class="lg"><span class="l">learned</span><span class="s">seen</span></div><div class="lvs" id="lvs"></div></div>
+  <div class="tot"><div class="n"><span><b class="big" id="tl">0</b> / <span id="tt">3000</span></span><span id="ts"></span></div><div class="bar"><i class="l" id="bl"></i><i class="s" id="bs"></i></div><div class="lg"><span class="l">öğrenildi</span><span class="s">görüldü</span></div><div class="lvs" id="lvs"></div></div>
 </section>
 
 <section class="scr" id="quiz" hidden>
@@ -3111,8 +3111,8 @@ enquiry|n|soruşturma, bilgi talebi|B2
 downwards|o|aşağıya doğru|B2`;
 const GROUPS=["begin start", "let allow", "have own", "get gain earn win receive", "achieve succeed", "notice realize", "close shut", "choose pick", "talk speak chat", "fix repair", "save rescue", "think suppose consider", "hope expect", "answer reply respond", "behave act treat", "raise lift increase rise", "finish complete", "include contain", "describe explain", "need require", "hurt damage", "manage lead", "prevent avoid", "hurry rush", "discuss argue", "information knowledge", "hour clock", "skill ability", "goal purpose", "feeling sense", "trip journey", "boss manager", "lady woman", "person human people", "weather air", "photo picture image", "test exam", "big large huge great", "little small tiny", "beautiful pretty nice fine", "wonderful great amazing perfect", "terrible bad", "certain sure", "likely possible", "usual normal", "common popular", "current recent", "tall long", "fast quick", "after later", "only just", "maybe probably", "really actually", "also too", "very too", "but however", "often usually", "everybody everyone", "somebody someone", "anybody anyone", "maths mathematics", "lab laboratory", "photo photograph", "phone telephone", "ad advertisement", "movie film", "pants trousers", "vacation holiday", "soccer football", "lorry truck", "pupil student", "tale story", "convince persuade", "intelligent clever smart", "huge enormous massive giant", "afraid scared frightened", "terrible awful horrible", "glad pleased happy delighted", "mum mother", "dad father", "till until", "though although", "however nevertheless", "fast rapid quick", "start launch", "pick select choose", "look stare", "shout scream", "begin start", "crucial vital essential"];
 
-const APPV="2";
-const W=[],IDX={},TYP={v:"verb",n:"noun",a:"adjective",o:""},LVS=["A1","A2","B1","B2"];
+const APPV="3";
+const W=[],IDX={},TYP={v:"fiil",n:"isim",a:"sıfat",o:""},LVS=["A1","A2","B1","B2"];
 RAW.split("\n").forEach((l,i)=>{const [k,t,m,lv]=l.split("|");W.push({k,w:k.replace(/\s*\(.*?\)/g,""),t,m,lv,i});IDX[k]=W.length-1;});
 const GRP={};GROUPS.forEach((g,k)=>g.split(" ").forEach(w=>(GRP[w]=GRP[w]||[]).push(k)));
 const GENERIC=new Set("etmek olmak yapmak vermek almak kalmak çekmek atmak kurmak bulunmak gelmek geçmek durmak sallamak görmek bakmak getirmek koymak çıkarmak çıkmak".split(" "));
@@ -3154,11 +3154,11 @@ function loadQ(){Q=S.get("kw:q");if(!Q||Q.d!==today()||Q.q.some(e=>IDX[e[0]]==nu
 function stats(){let l=0,s=0;const pl={};for(const L of LVS)pl[L]=[0,0];for(const x of W)pl[x.lv][1]++;for(const w in M){if(IDX[w]==null)continue;s++;if(M[w][0]>=LEARN){l++;pl[W[IDX[w]].lv][0]++;}}return {l,s,pl};}
 function drawHome(){
   loadQ();const st=stats(),left=Q.q.length-Q.i,dn=left<=0;
-  $("rn").textContent=dn?"✓":left;$("rl").textContent=dn?"":"today";
+  $("rn").textContent=dn?"✓":left;$("rl").textContent=dn?"":"bugün";
   $("ring").classList.toggle("dn",dn);
   const frac=Q.q.length?Q.i/Q.q.length:1;$("rfg").style.strokeDashoffset=(276.46*(1-frac)).toFixed(1);
-  $("go").textContent=dn?"+10":Q.i>0?"Continue":"Start";
-  $("tl").textContent=st.l;$("ts").textContent=st.s>st.l?st.s+" seen":"";
+  $("go").textContent=dn?"+10":Q.i>0?"Devam":"Başla";
+  $("tl").textContent=st.l;$("ts").textContent=st.s>st.l?st.s+" görüldü":"";
   $("tt").textContent=W.length;$("bl").style.width=(st.l/W.length*100)+"%";$("bs").style.width=((st.s-st.l)/W.length*100)+"%";
   const un=W.find(x=>!M[x.k]),cl=un?un.lv:"B2";$("lvs").innerHTML=LVS.map(L=>`<div class="${L===cl?"on":""}${st.pl[L][0]>=st.pl[L][1]?" dn":""}"><b>${L}</b><i><u style="width:${(st.pl[L][0]/st.pl[L][1]*100).toFixed(1)}%"></u></i><small>${st.pl[L][0]}/${st.pl[L][1]}</small></div>`).join("");
   drawStreak();
@@ -3172,7 +3172,7 @@ function ask(){
   const opts=shuf([x,...distract(x)]);
   cur={x,dir,opts,first:!Q.a.includes(w)};
   $("qp").style.width=(Q.i/Q.q.length*100)+"%";$("qn").textContent=(Q.i+1)+" / "+Q.q.length;
-  $("qnew").textContent=M[w]?"":"new";
+  $("qnew").textContent=M[w]?"":"yeni";
   const qw=$("qw");qw.textContent=dir?x.m:x.w;qw.classList.toggle("tr",!!dir);
   $("qt").textContent=(TYP[x.t]?TYP[x.t]+" · ":"")+x.lv;
   $("opts").innerHTML=opts.map((o,k)=>`<button data-k="${k}" class="${dir?"en":""}">${esc(dir?o.w:o.m)}</button>`).join("");
